@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tú Miu Studio</title>
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIlTigqkgTWl1IFN0dWRpbyIsCiAgInNob3J0X25hbWUiOiAiVMOiqSBNaXUiLAogICJzdGFydF91cmwiOiAiLyIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiI2ZmZmZmZiIsCiAgInRoZW1lX2NvbG9yIjogIiNmZmFlYTAiCn0=">
+    <meta name="theme-color" content="#ffaea0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+        body {
+            background-color: #fff8f6;
+            color: #333;
+            padding-bottom: 95px;
+        }
+        .container {
+            padding: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h1, h2, h3 {
+            color: #d47b6c;
+            margin-bottom: 10px;
+        }
+        h3 {
+            font-size: 16px;
+            margin-top: 8px;
+        }
+        p {
+            line-height: 1.5;
+            margin-bottom: 6px;
+        }
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 6px 0;
+            transition: opacity 0.15s;
+        }
+        .btn:active {
+            opacity: 0.85;
+        }
+        .btn-sm {
+            padding: 10px 12px;
+            font-size: 14px;
+            border-radius: 10px;
+        }
+        .btn-row {
+            display: flex;
+            gap: 8px;
+        }
+        .btn-row .btn {
+            flex: 1;
+        }
+        .btn-primary {
+            background-color: #ffaea0;
+            color: #222;
+        }
+        .btn-secondary {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+        .btn-danger {
+            background-color: #ff8787;
+            color: white;
+        }
+        label {
+            font-weight: 600;
+            font-size: 14px;
+            color: #555;
+            display: block;
+            margin-top: 6px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            margin: 6px 0 12px;
+            font-size: 16px;
+            background: #fff;
+        }
+        textarea {
+            min-height: 75px;
+            resize: vertical;
+        }
+        nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0 12px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
+            z-index: 100;
+        }
+        .nav-item {
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+            cursor: pointer;
+            flex: 1;
+            user-select: none;
+        }
+        .nav-item.active {
+            color: #d47b6c;
+            font-weight: bold;
+        }
+        .fab {
+            position: fixed;
+            bottom: 34px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #ffaea0;
+            color: white;
+            font-size: 32px;
+            line-height: 1;
+            border: 4px solid #fff8f6;
+            z-index: 101;
+            box-shadow: 0 4px 12px rgba(255,150,140,0.45);
+            cursor: pointer;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 4px;
+        }
+        .badge-warning {
+            background: #ffe066;
+            color: #222;
+        }
+        .badge-danger {
+            background: #ff8787;
+            color: white;
+        }
+        .badge-success {
+            background: #8ce99a;
+            color: #222;
+        }
+        .badge-info {
+            background: #d0ebff;
+            color: #1864ab;
+        }
+        .hidden {
+            display: none;
+        }
+        .muted {
+            color: #777;
+            font-size: 13px;
+        }
+        .item-box {
+            border-top: 1px solid #f2e4e1;
+            padding-top: 10px;
+            margin-top: 10px;
+        }
+        .item-box:first-of-type {
+            border-top: none;
+            padding-top: 0;
+            margin-top: 0;
+        }
+        canvas {
+            border: 2px dashed #d47b6c;
+            border-radius: 12px;
+            background: #fff;
+            width: 100%;
+            height: 210px;
+            touch-action: none;
+            display: block;
+            margin: 8px 0;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .checkbox-group input {
+            width: 20px;
+            height: 20px;
+            margin: 0;
+            flex-shrink: 0;
+        }
+        .checkbox-group label {
+            margin: 0;
+            font-weight: 500;
+            color: #333;
+        }
+        .toast {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            z-index: 999;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s;
+        }
+        .toast.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div id="toast" class="toast"></div>
+    <div class="container">
+        <!-- Trang HÔM NAY (Đã thêm Thống kê hôm nay) -->
+        <div id="page-homnay">
+            <h2>☀️ Hôm nay</h2>
+            <div class="card">
+                <h3>📊 Thống kê nhanh hôm nay</h3>
+                <p>💰 Thu hôm nay: <strong>4.800.000đ</strong></p>
+                <p>💸 Chi hôm nay: <strong>350.000đ</strong></p>
+                <p>💵 Tip hôm nay: <strong>0đ</strong></p>
+                <p>👥 Lượt khách: <strong>3</strong></p>
+            </div>
+            <div class="card">
+                <h3>📅 Lịch hẹn hôm nay / Ngày mai</h3>
+                <div id="homnay-lich"></div>
+            </div>
+            <div class="card">
+                <h3>🔴 Khách tới hạn dặm / Quá hạn</h3>
+                <div id="homnay-dam"></div>
+            </div>
+            <div class="card">
+                <h3>🎂 Khách sinh nhật trong tuần</h3>
+                <div id="homnay-sinhnhat"></div>
+            </div>
+            <div class="card">
+                <h3>⏳ Khách lâu chưa quay lại (&gt;90 ngày)</h3>
+                <div id="homnay-laungay"></div>
+            </div>
+        </div>
+        <!-- Trang KHÁCH HÀNG -->
+        <div id="page-khachhang" class="hidden">
+            <h2>👥 Khách hàng</h2>
+            <input type="text" id="search-khach" placeholder="Tìm theo tên / SĐT / Mã KH..." oninput="renderKhachHang()">
+            <button class="btn btn-primary" onclick="showPage('form-khach')">➕ Thêm khách mới</button>
+            <div id="list-khachhang"></div>
+        </div>
+        <!-- CHI TIẾT HỒ SƠ KHÁCH -->
+        <div id="page-chitiet-khach" class="hidden">
+            <h2>👤 Hồ sơ khách hàng</h2>
+            <div id="chitiet-content"></div>
+            <button class="btn btn-secondary" onclick="showPage('khachhang')">← Quay lại danh sách</button>
+        </div>
+        <!-- Form THÊM KHÁCH MỚI -->
+        <div id="form-khach" class="hidden">
+            <h2>➕ Thêm khách mới</h2>
+            <div class="card">
+                <label>Họ tên khách *</label>
+                <input type="text" id="khach_ten" placeholder="VD: Nguyễn Thị Lan">
+                <label>SĐT / Zalo *</label>
+                <input type="tel" id="khach_sdt" placeholder="09xxxxxxxxx">
+                <label>Link Facebook</label>
+                <input type="text" id="khach_fb" placeholder="https://facebook.com/...">
+                <label>Ngày sinh nhật</label>
+                <input type="date" id="khach_sinhnhat">
+                <label>Nguồn khách</label>
+                <select id="khach_nguon">
+                    <option>Facebook</option>
+                    <option>Giới thiệu</option>
+                    <option>Vãng lai</option>
+                    <option>Khác</option>
+                </select>
+                <h3>⚠️ Cảnh báo an toàn</h3>
+                <textarea id="khach_canhbao" placeholder="Dị ứng, mang thai, tiểu đường, máu khó đông..."></textarea>
+                <label>Thẻ phân loại</label>
+                <select id="khach_the">
+                    <option>Khách mới</option>
+                    <option>Khách quen</option>
+                    <option>VIP</option>
+                    <option>Cần chăm sóc</option>
+                </select>
+                <button class="btn btn-primary" onclick="luuKhach()">💾 Lưu khách</button>
+                <button class="btn btn-secondary" onclick="showPage('khachhang')">← Quay lại</button>
+            </div>
+        </div>
+        <!-- ========== MÀN HÌNH GHI BILL NHANH ========== -->
+        <div id="form-billnhanh" class="hidden">
+            <h2>🧾 Ghi Bill Nhanh</h2>
+            <div class="card">
+                <label>Khách hàng</label>
+                <select id="bill_khach"></select>
+                <label>Thợ thực hiện</label>
+                <select id="bill_tho">
+                    <option>Tú Miu (Chính)</option>
+                </select>
+                <h3>✨ Nhóm PMU</h3>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="dv1" data-gia="1500000">
+                    <label for="dv1">Phun mày Ombre — 1.500.000đ</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="dv2" data-gia="3500000">
+                    <label for="dv2">Sợi máy Hairstrokes — 3.500.000đ</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="dv3" data-gia="3000000">
+                    <label for="dv3">Phun môi — 3.000.000đ</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="dv4" data-gia="800000">
+                    <label for="dv4">Phun mí — 800.000đ</label>
+                </div>
+                <h3>💅 Nhóm Nail & Dịch vụ khác</h3>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="dv5" data-gia="250000">
+                    <label for="dv5">Sơn bột — 250.000đ</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="dv6" data-gia="300000">
+                    <label for="dv6">Nối mi — 300.000đ</label>
+                </div>
+                <h3>💰 Tính tiền</h3>
+                <label>Tổng tiền</label>
+                <input type="number" id="bill_tong" readonly value="0">
+                <label>Giảm giá (đ)</label>
+                <input type="number" id="bill_giamgia" value="0" oninput="tinhBill()">
+                <label>Tiền cọc đã nhận</label>
+                <input type="number" id="bill_coc" value="0" oninput="tinhBill()">
+                <label>Cần thanh toán còn lại</label>
+                <input type="number" id="bill_conlai" readonly value="0">
+                <label>Phương thức thanh toán</label>
+                <select id="bill_pt">
+                    <option>Tiền mặt</option>
+                    <option>Chuyển khoản</option>
+                </select>
+                <button class="btn btn-primary" onclick="luuBill()">💾 Lưu Bill</button>
+                <button class="btn btn-secondary" onclick="showPage('homnay')">← Quay lại</button>
+            </div>
+        </div>
+        <!-- Form GHI BUỔI LÀM -->
+        <div id="form-buoi" class="hidden">
+            <h2>📝 Ghi buổi làm</h2>
+            <div class="card">
+                <label>Chọn khách *</label>
+                <select id="buoi_khach"></select>
+                <label>Ngày làm</label>
+                <input type="date" id="buoi_ngay">
+                <label>Giờ hẹn (nếu đặt lịch)</label>
+                <input type="time" id="buoi_gio" value="14:00">
+                <label>Dịch vụ</label>
+                <select id="buoi_dichvu" onchange="onChangeDichVu()"></select>
+                <label>Giá gốc (đ)</label>
+                <input type="number" id="buoi_gia" placeholder="1500000">
+                <label>Tiền cọc (đ)</label>
+                <input type="number" id="buoi_coc" placeholder="0" value="0">
+                <label>Đã thanh toán (đ)</label>
+                <input type="number" id="buoi_datra" placeholder="0" value="0">
+                <label>Phương thức thanh toán</label>
+                <select id="buoi_pt">
+                    <option>Tiền mặt</option>
+                    <option>Chuyển khoản</option>
+                </select>
+                <h3>🔬 Thông số kỹ thuật PMU</h3>
+                <label>Hãng mực</label>
+                <input type="text" id="kt_muc" placeholder="VD: Perma Blend">
+                <label>Mã màu / Tỷ lệ pha</label>
+                <input type="text" id="kt_mau" placeholder="VD: #03 + #06">
+                <label>Loại kim / Máy</label>
+                <input type="text" id="kt_kim" placeholder="VD: Kim 3RL">
+                <label>Tê sử dụng</label>
+                <input type="text" id="kt_te" placeholder="VD: Tê 5%">
+                <label>Ghi chú dáng / khung</label>
+                <textarea id="kt_ghichu" placeholder="Khách muốn mày cong nhẹ..."></textarea>
+                <h3>📅 Lịch hẹn dặm</h3>
+                <select id="buoi_dam">
+                    <option value="2">+2 tuần</option>
+                    <option value="3">+3 tuần</option>
+                    <option value="4" selected>+4 tuần</option>
+                    <option value="6">+6 tuần</option>
+                    <option value="8">+8 tuần</option>
+                    <option value="0">Không hẹn dặm</option>
+                </select>
+                <button class="btn btn-primary" onclick="moCamKet()">✍️ Tạo phiếu cam kết &
